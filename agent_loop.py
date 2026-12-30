@@ -34,7 +34,13 @@ def get_client():
     """openai SDK 连 DeepSeek 兼容端点。key 只走环境变量（R2）。"""
     key = os.environ.get("DEEPSEEK_API_KEY")
     if not key:
-        sys.exit("缺少 DEEPSEEK_API_KEY。先 export 再跑；无 key 可试 --schemas 模式。")
+        sys.exit(
+            "缺少 DEEPSEEK_API_KEY。按你的 shell 设置后重跑：\n"
+            "  PowerShell: $env:DEEPSEEK_API_KEY = \"sk-...\"\n"
+            "  CMD:        set DEEPSEEK_API_KEY=sk-...\n"
+            "  Git Bash:   export DEEPSEEK_API_KEY=sk-...\n"
+            "（无 key 可先跑 --schemas 模式验证接线）"
+        )
     return OpenAI(
         api_key=key,
         base_url=os.environ.get("DEEPSEEK_BASE_URL", "https://api.deepseek.com"),
