@@ -16,6 +16,8 @@ import json
 import os
 import sys
 
+from openai import OpenAI
+
 from lab_tools import HOSTS, PATHS, SCHEMAS, TOOL_IMPL
 
 SYSTEM = (
